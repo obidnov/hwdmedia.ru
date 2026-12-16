@@ -4,9 +4,11 @@ Static website at https://hwdmedia.ru/, published by GitHub Pages from
 `master` at the repository root. No installation or build command is required.
 
 - `index.html`: company homepage, team and contact details.
+- `engineering.html`: HWD Engineering — поддержка, модернизация и развитие ПО по подписке (цены, путь клиента, FAQ).
 - `boomstream.html`: localized product overview, capabilities, use cases and integration resources.
 - `assets/site.css`: shared responsive layout and light/dark themes.
 - `assets/product.css`: styling scoped to the product page.
+- `assets/engineering.css`: styling scoped to the HWD Engineering page (loaded after `product.css`).
 - `assets/theme-init.js` and `assets/site.js`: theme preferences, language links,
   optional photo dialogs and the official Boomstream embed.
 - `assets/team/`: supplied original team portraits.
