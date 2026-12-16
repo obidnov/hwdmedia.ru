@@ -227,7 +227,7 @@ h2 { font-size: 2.25rem; letter-spacing: -.045em; line-height: 1.15; font-weight
 .contact-card strong { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
 .cta-note { max-width: 40rem; font-size: .875rem; }
-.cta-note a { color: var(--deep-ink); text-decoration: underline; text-underline-offset: .2em; }
+.cta-note a { display: inline-block; padding-block: .5rem; color: var(--deep-ink); text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 1100px) {
   .direction-card { padding: 1.75rem; }
 }
@@ -245,6 +245,9 @@ h2 { font-size: 2.25rem; letter-spacing: -.045em; line-height: 1.15; font-weight
   .cta-lead { font-size: .9375rem; }
   .contact-card { padding: 1.125rem 1.25rem; }
   .contact-card strong { font-size: 1rem; }
+  .screen.cta-screen h2 { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+  .cta-screen h2 br { display: none; }
+  .cta-actions { flex-direction: column; align-self: stretch; }
 }
 @media (max-width: 1100px) {
   .container { width: calc(100% - 4rem); }
@@ -264,9 +267,9 @@ h2 { font-size: 2.25rem; letter-spacing: -.045em; line-height: 1.15; font-weight
   .brand, .brand img { width: 4.875rem; }
   .navigation { gap: 1.25rem; font-size: .75rem; }
   .header-tools { gap: .75rem; }
-  .theme-switch button { width: 1.875rem; height: 1.875rem; padding: .375rem; }
+  .theme-switch button { width: 2.125rem; height: 2.125rem; padding: .4375rem; }
   h1 { font-size: 2rem; }
-  .eyebrow { font-size: .625rem; }
+  .eyebrow { font-size: .6875rem; }
   .lead { font-size: .8125rem; max-width: 24.375rem; }
   .button { font-size: .75rem; padding: .6875rem 1rem; min-height: 2.6875rem; }
   .actions { gap: .75rem; margin-top: 1.375rem; }
@@ -277,7 +280,7 @@ h2 { font-size: 2.25rem; letter-spacing: -.045em; line-height: 1.15; font-weight
   .product-description { font-size: .8125rem; }
   .features { font-size: .75rem; gap: .3125rem; margin: 1rem 0; }
   .video-stack { margin-left: .9375rem; }
-  .video-caption { font-size: .625rem; }
+  .video-caption { font-size: .6875rem; }
   .company-info { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
   .company-copy > p:last-child { font-size: .8125rem; }
   .team { gap: .75rem; }
@@ -291,7 +294,7 @@ h2 { font-size: 2.25rem; letter-spacing: -.045em; line-height: 1.15; font-weight
   .brand, .brand img { width: 4.9375rem; }
   .header-tools { margin-left: auto; gap: .875rem; }
   .theme-switch button { width: 2.125rem; height: 2.125rem; }
-  .navigation { order: 3; width: 100%; justify-content: center; gap: 2.375rem; border-top: 1px solid var(--line); margin-top: .5rem; font-size: .75rem; }
+  .navigation { order: 3; width: 100%; justify-content: center; gap: clamp(.5rem, 5vw, 2.375rem); border-top: 1px solid var(--line); margin-top: .5rem; font-size: .75rem; }
   .navigation a { min-height: 2.6875rem; }
   h1 { font-size: clamp(1.8125rem,7.7vw,2.625rem); letter-spacing: -.045em; line-height: 1.12; margin-bottom: 1.125rem; }
   .headline-line { display: inline; }
@@ -318,9 +321,9 @@ h2 { font-size: 2.25rem; letter-spacing: -.045em; line-height: 1.15; font-weight
   .facts { width: 100%; grid-template-columns: .7fr 1fr 1.15fr; gap: .875rem; margin-top: 2px; }
   .fact { padding-right: .75rem; }
   .fact dt { font-size: clamp(1.0625rem,5.5vw,1.375rem); }
-  .fact dd { font-size: .625rem; }
+  .fact dd { font-size: .6875rem; }
   .footer { min-height: 5.9375rem; gap: 1.125rem; }
-  .footer small { font-size: .5625rem; max-width: 11.875rem; }
+  .footer small { font-size: .6875rem; max-width: 13rem; }
   .footer .brand, .footer .brand img { width: 2.8125rem; }
   .back-top { width: 2.25rem; height: 2.25rem; flex: 0 0 2.25rem; }
   .dialog-image { height: auto; max-height: 72dvh; }

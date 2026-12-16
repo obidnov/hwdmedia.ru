@@ -66,7 +66,15 @@
     const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       sectionLinks.forEach(link => link.removeAttribute('aria-current'));
-      linkById.get(entry.target.id)?.setAttribute('aria-current', 'true');
+      const link = linkById.get(entry.target.id);
+      if (!link) return;
+      link.setAttribute('aria-current', 'true');
+      // On narrow screens the tab bar scrolls sideways: keep the current tab in view.
+      const bar = link.parentElement;
+      if (bar.scrollWidth > bar.clientWidth) {
+        const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+      }
     }), { rootMargin: '-45% 0px -50% 0px' });
     linkById.forEach((link, id) => { const target = document.getElementById(id); if (target) sectionObserver.observe(target); });
   }

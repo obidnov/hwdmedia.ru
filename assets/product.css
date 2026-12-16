@@ -18,7 +18,7 @@
 .product-overview-copy > p:not(.eyebrow) { margin-top: 1.125rem; max-width: 30.625rem; font-size: .9375rem; line-height: 1.65; }
 .product-steps { padding: 0; margin: 1.625rem 0 0; list-style: none; display: grid; gap: 1.125rem; }
 .product-steps li { display: flex; align-items: flex-start; gap: .875rem; }
-.step-number { flex: 0 0 1.9375rem; width: 1.9375rem; height: 1.9375rem; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); display: grid; place-items: center; font-size: .625rem; font-weight: 700; }
+.step-number { flex: 0 0 1.9375rem; width: 1.9375rem; height: 1.9375rem; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); display: grid; place-items: center; font-size: .6875rem; font-weight: 700; }
 .product-steps h3 { font-size: .875rem; margin-bottom: .25rem; }
 .product-steps p { font-size: .8125rem; line-height: 1.5; }
 .product-film { min-width: 0; }
