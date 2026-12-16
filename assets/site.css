@@ -5,6 +5,8 @@
   --accent: #6052ff; --surface: #f0f1f9; --button: #11151d; --button-ink: #fff;
   --control: #eef0f7; --selected: #11151d; --selected-ink: #fff;
   --glass: #c4bcff; --focus: #5f4bff;
+  --tint: linear-gradient(140deg, #e9e5ff 0%, #f3f1fd 55%, #edf0fb 100%); --deep: #15142b; --deep-ink: #f5f6fa; --deep-muted: #b6b9cc;
+  --deep-line: #ffffff1f; --deep-surface: #ffffff10; --deep-accent: #a99dff; --on-accent: #fff;
   font-family: Arial, Helvetica, sans-serif;
   font-synthesis: none; text-rendering: optimizeLegibility;
 }
@@ -14,6 +16,8 @@
   --accent: #9688ff; --surface: #1a1e29; --button: #f0f0fa; --button-ink: #10131b;
   --control: #141822; --selected: #ecebf9; --selected-ink: #6052dd;
   --glass: #312d65; --focus: #b1a5ff;
+  --tint: linear-gradient(140deg, #1e1a42 0%, #171a29 55%, #141823 100%); --deep: #231e52; --deep-ink: #f5f6fa; --deep-muted: #c0bfdc;
+  --deep-line: #ffffff24; --deep-surface: #ffffff12; --deep-accent: #b6abff; --on-accent: #fff;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }

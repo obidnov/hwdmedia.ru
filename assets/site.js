@@ -59,6 +59,18 @@
     });
   }
 
+  // Highlight the section-navigation link for the section in view.
+  const sectionLinks = [...document.querySelectorAll('.product-sections a[href^="#"]')];
+  if (sectionLinks.length && 'IntersectionObserver' in window) {
+    const linkById = new Map(sectionLinks.map(link => [link.hash.slice(1), link]));
+    const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      sectionLinks.forEach(link => link.removeAttribute('aria-current'));
+      linkById.get(entry.target.id)?.setAttribute('aria-current', 'true');
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    linkById.forEach((link, id) => { const target = document.getElementById(id); if (target) sectionObserver.observe(target); });
+  }
+
   const player = document.querySelector('.player');
   // Pages without a Boomstream video (e.g. engineering.html) skip the player.
   if (player) {
