@@ -26,8 +26,10 @@
     });
   }
   const languageMenu = document.querySelector('.language');
-  document.addEventListener('click', event => { if (!languageMenu.contains(event.target)) languageMenu.open = false; });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && languageMenu.open) { languageMenu.open = false; languageMenu.querySelector('summary').focus(); } });
+  if (languageMenu) {
+    document.addEventListener('click', event => { if (!languageMenu.contains(event.target)) languageMenu.open = false; });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && languageMenu.open) { languageMenu.open = false; languageMenu.querySelector('summary').focus(); } });
+  }
 
   const dialog = document.querySelector('.photo-dialog');
   if (dialog) {
@@ -58,29 +60,32 @@
   }
 
   const player = document.querySelector('.player');
-  const playerTitle = player.dataset.title;
-  let hasLoaded = false;
-  const onPlayerLoad = () => { hasLoaded = true; player.dataset.playerState = 'loaded'; };
-  const watchFrame = () => {
-    const frame = player.querySelector('iframe');
-    if (frame && !frame.dataset.observed) {
-      frame.dataset.observed = 'true';
-      frame.title = playerTitle;
-      frame.addEventListener('load', onPlayerLoad, { once: true });
-      frame.addEventListener('error', () => { player.dataset.playerState = 'error'; }, { once: true });
-    }
-  };
-  new MutationObserver(watchFrame).observe(player, { childList: true, subtree: true });
-  watchFrame();
-  // Keep the official SDK and localized config; no imitation player or local MP4.
-  const addScript = src => {
-    const script = document.createElement('script');
-    script.src = src;
-    script.async = true;
-    script.addEventListener('error', () => { player.dataset.playerState = 'error'; });
-    document.body.append(script);
-  };
-  addScript(`https://play.boomstream.net/${player.dataset.videoCode}/config.jsonp?title=0`);
-  addScript('https://play.boomstream.net/assets/javascripts/biframesdk.js?v=1.5.0');
-  setTimeout(() => { if (!hasLoaded) player.dataset.playerState = 'error'; }, 20000);
+  // Pages without a Boomstream video (e.g. engineering.html) skip the player.
+  if (player) {
+    const playerTitle = player.dataset.title;
+    let hasLoaded = false;
+    const onPlayerLoad = () => { hasLoaded = true; player.dataset.playerState = 'loaded'; };
+    const watchFrame = () => {
+      const frame = player.querySelector('iframe');
+      if (frame && !frame.dataset.observed) {
+        frame.dataset.observed = 'true';
+        frame.title = playerTitle;
+        frame.addEventListener('load', onPlayerLoad, { once: true });
+        frame.addEventListener('error', () => { player.dataset.playerState = 'error'; }, { once: true });
+      }
+    };
+    new MutationObserver(watchFrame).observe(player, { childList: true, subtree: true });
+    watchFrame();
+    // Keep the official SDK and localized config; no imitation player or local MP4.
+    const addScript = src => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.addEventListener('error', () => { player.dataset.playerState = 'error'; });
+      document.body.append(script);
+    };
+    addScript(`https://play.boomstream.net/${player.dataset.videoCode}/config.jsonp?title=0`);
+    addScript('https://play.boomstream.net/assets/javascripts/biframesdk.js?v=1.5.0');
+    setTimeout(() => { if (!hasLoaded) player.dataset.playerState = 'error'; }, 20000);
+  }
 })();

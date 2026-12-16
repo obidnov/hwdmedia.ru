@@ -140,6 +140,26 @@ h2 { font-size: 36px; letter-spacing: -.045em; line-height: 1.15; font-weight: 7
 .dialog-caption { font-size: 16px; font-weight: 700; }
 .dialog-role { color: #bfc4d2; font-size: 12px; margin-top: 3px; }
 .dialog-original { color: #c4baff; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.engineering-home { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+.engineering-home .product-copy h2 { margin-bottom: 12px; }
+.offer-card { border-radius: 18px; background: var(--surface); padding: 32px; }
+.offer-card .eyebrow { margin-bottom: 6px; }
+.offer-list { margin: 0 0 14px; }
+.offer-list div { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 16px; align-items: baseline; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.offer-list dt { font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -.04em; color: var(--ink); }
+.offer-list dd { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.offer-card .text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.offer-card .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.offer-card .text-link .icon { width: 15px; height: 15px; }
+@media (max-width: 800px) {
+  .offer-card { padding: 24px; }
+  .offer-list dt { font-size: 21px; }
+  .offer-list dd { font-size: 12px; }
+}
+@media (max-width: 640px) {
+  .engineering-home { grid-template-columns: 1fr; }
+  .offer-list div { grid-template-columns: 1fr; gap: 4px; padding-block: 14px; }
+}
 @media (max-width: 1100px) {
   .container { width: calc(100% - 64px); }
   .navigation { gap: 24px; }
