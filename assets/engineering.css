@@ -63,6 +63,17 @@
 .engineer-rate .price-unit { margin: 0; font-size: .875rem; }
 .pricing-note { margin-top: -1.125rem; font-size: .75rem; }
 
+/* Monthly bill examples on the deep pricing card */
+.bill-title { margin-bottom: .875rem; font-size: 1rem; color: var(--deep-ink); }
+.bill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.bill-card { min-width: 0; padding: 1.375rem 1.5rem; border: 1px solid var(--deep-line); border-radius: 1.25rem; }
+.bill-card h4 { margin: 0 0 .5rem; font-size: .9375rem; color: var(--deep-accent); }
+.tone-deep .bill-sum { color: var(--deep-ink); font-size: 1.75rem; line-height: 1.15; font-weight: 750; letter-spacing: -.04em; }
+.tone-deep .bill-sum span { margin-left: .375rem; color: var(--deep-muted); font-size: .875rem; font-weight: 400; letter-spacing: 0; }
+.tone-deep .bill-calc { margin-top: .5rem; color: var(--deep-ink); font-size: .875rem; }
+.bill-text { margin-top: .25rem; font-size: .8125rem; line-height: 1.5; }
+@media (max-width: 800px) { .bill-grid { grid-template-columns: 1fr; } }
+
 /* Case */
 .case-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4rem; }
 .case-grid .product-wordmark { margin-bottom: 1.375rem; }
