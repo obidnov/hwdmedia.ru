@@ -62,6 +62,8 @@
 .engineer-rate .price { font-size: 2rem; }
 .engineer-rate .price-unit { margin: 0; font-size: .875rem; }
 .pricing-note { margin-top: -1.125rem; font-size: .75rem; }
+.pricing-note a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.pricing-note a:hover { color: var(--deep-ink); }
 
 /* Monthly bill examples on the deep pricing card */
 .bill-title { margin-bottom: .875rem; font-size: 1rem; color: var(--deep-ink); }
