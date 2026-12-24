@@ -20,6 +20,7 @@
 /* Pricing icons on the deep card */
 .tone-deep .price { color: var(--deep-ink); }
 .tone-deep .price-unit, .tone-deep .pricing-note { color: var(--deep-muted); }
+.tone-deep .price-card .text-link { color: var(--deep-accent); }
 .plan-icon { width: 2.625rem; height: 2.625rem; flex: 0 0 2.625rem; display: grid; place-items: center; border-radius: .8125rem; background: var(--surface); color: var(--accent); }
 
 /* Process */
@@ -37,6 +38,7 @@
 .mini-card .mini-icon { margin-bottom: 1rem; }
 .mini-card h3 { font-size: 1rem; margin-bottom: .375rem; }
 .mini-card p { font-size: .8125rem; line-height: 1.55; }
+.mini-card p a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 
 
 /* Getting started */
