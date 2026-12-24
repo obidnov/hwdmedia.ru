@@ -90,11 +90,18 @@
   };
   const close = () => { banner?.remove(); banner = null; };
 
+  // Contact clicks become Metrika goals; window.ym exists only after consent.
+  const GOALS = [['a[href^="mailto:"]', 'contact-email'], ['a[href^="tel:"]', 'contact-phone'], ['a[href^="https://t.me/"]', 'contact-telegram']];
+
   document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
     if (event.target.closest('[data-consent-open]')) {
       event.preventDefault();
       show();
+      return;
     }
+    const goal = window.ym && GOALS.find(([selector]) => event.target.closest(selector));
+    if (goal) window.ym(COUNTER, 'reachGoal', goal[1], { page: location.pathname });
   });
 
   const start = () => {
